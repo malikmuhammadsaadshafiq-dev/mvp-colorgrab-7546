@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ColorGrab</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div class="brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3fb950" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <circle cx="12" cy="12" r="3" fill="#3fb950"/>
+        </svg>
+        <h1 class="typewriter">ColorGrab</h1>
+      </div>
+      <button id="settings-btn" class="icon-btn" title="Settings">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+    </header>
+
+    <main class="app-main">
+      <button id="eyedropper-btn" class="btn-primary full-width">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2.69l5.74 5.88-5.74 5.88-5.74-5.88L12 2.69M12 0L3 9.27l9 9.23 9-9.23L12 0z"/>
+          <path d="M12 14.5v9"/>
+        </svg>
+        Pick Color from Screen
+      </button>
+
+      <form id="add-form" class="card form-card">
+        <div class="form-row">
+          <input type="text" id="item-name" placeholder="Color name (e.g., Brand Primary)" required>
+          <input type="text" id="item-hex" placeholder="#3fb950" pattern="^#[0-9A-Fa-f]{6}$" required>
+        </div>
+        <button type="submit" class="btn-secondary">Add to Palette</button>
+      </form>
+
+      <div class="export-section card">
+        <h3>Export Palette</h3>
+        <div class="button-group">
+          <button id="export-css" class="btn-export">CSS</button>
+          <button id="export-scss" class="btn-export">SCSS</button>
+          <button id="export-json" class="btn-export">JSON</button>
+          <button id="export-ase" class="btn-export">ASE</button>
+        </div>
+      </div>
+
+      <div id="drop-zone" class="drop-zone card">
+        <input type="file" id="file-input" accept=".json,.css,.scss,.txt" hidden>
+        <label for="file-input" class="drop-label">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3fb950" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          <span>Drop palette file or click to import</span>
+        </label>
+      </div>
+
+      <div id="item-list" class="item-list"></div>
+
+      <div id="empty-state" class="empty-state hidden">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#6e7781" stroke-width="1.5">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <p>No colors yet</p>
+        <span class="hint">Use the eyedropper to grab your first color</span>
+      </div>
+    </main>
+
+    <div id="toast" class="toast"></div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
